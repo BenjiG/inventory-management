@@ -6,11 +6,38 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
 
   // Dashboard
+  purchaseOrder: {
+    createButton: '発注書作成',
+    viewButton: '発注書を表示',
+    actions: '操作',
+    createTitle: '発注書の作成',
+    viewTitle: '発注書',
+    supplier: '仕入先',
+    quantity: '数量',
+    unitCost: '単価',
+    expectedDelivery: '納品予定日',
+    notes: '備考',
+    total: '合計',
+    status: 'ステータス',
+    createdDate: '作成日',
+    poId: '発注書ID',
+    submit: '発注書を作成',
+    submitting: '作成中...',
+    loadingPO: '発注書を読み込み中...',
+    errSupplier: '仕入先名は必須です',
+    errQuantity: '数量は0より大きくしてください',
+    errUnitCost: '単価は0より大きくしてください',
+    errNotFound: 'バックログ項目が見つかりません',
+    errConflict: 'この項目の発注書はすでに存在します',
+    errGeneric: '発注書の保存に失敗しました',
+    errLoad: '発注書の読み込みに失敗しました'
+  },
   dashboard: {
     title: '概要',
     kpi: {
@@ -106,6 +133,17 @@ export default {
     title: '注文',
     description: '顧客注文の表示と管理',
     allOrders: 'すべての注文',
+    submittedOrders: '発注済みオーダー',
+    noSubmittedOrders: '補充発注はまだ送信されていません',
+    submittedOrdersError: '発注済みオーダーの読み込みに失敗しました',
+    submittedStatus: '発注済み',
+    leadTimeDays: '{count}日',
+    unitCostAt: '数量: {quantity} @ {cost}',
+    submittedTable: {
+      submitted: '発注日',
+      totalCost: '合計コスト',
+      leadTime: 'リードタイム'
+    },
     totalOrders: '総注文数',
     totalRevenue: '総収益',
     avgOrderValue: '平均注文額',
@@ -196,6 +234,39 @@ export default {
     orderStatus: '注文ステータス',
     all: 'すべて',
     allMonths: 'すべての月'
+  },
+
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '予算を選択して、優先順位付きの補充推奨を確認します',
+    budgetTitle: '補充予算',
+    budgetLabel: '予算',
+    stats: {
+      budget: '予算',
+      plannedSpend: '計画支出',
+      remaining: '残額',
+      maxLeadTime: '最大リードタイム'
+    },
+    days: '{count}日',
+    recommendations: '推奨リスト',
+    table: {
+      item: '品目',
+      trend: 'トレンド',
+      needed: '必要数',
+      recommendedQty: '推奨数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム'
+    },
+    partial: '一部',
+    empty: '予算を増やすと推奨が表示されます',
+    placeOrder: '発注する',
+    submitting: '送信中...',
+    loadError: '推奨の読み込みに失敗しました',
+    orderError: '発注に失敗しました',
+    orderSuccess: '注文 {orderNumber} を送信しました。合計 {total}、配達予定日 {delivery}。',
+    viewOrders: '注文を表示'
   },
 
   // Statuses

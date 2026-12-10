@@ -22,6 +22,9 @@
           <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
             {{ t('nav.demandForecast') }}
           </router-link>
+          <router-link to="/restocking" :class="{ active: $route.path === '/restocking' }">
+            {{ t('nav.restocking') }}
+          </router-link>
           <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
             Reports
           </router-link>
@@ -203,6 +206,13 @@ body {
 .nav-container > .nav-tabs {
   margin-left: auto;
   margin-right: 1rem;
+  /* Allow the tab strip to shrink and scroll inside itself instead of widening the page */
+  min-width: 0;
+}
+
+.nav-container > .language-switcher,
+.nav-container > .profile-menu {
+  flex-shrink: 0;
 }
 
 .nav-container > .language-switcher {
@@ -213,6 +223,9 @@ body {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-right: 1rem;
 }
 
 .logo h1 {
@@ -233,6 +246,12 @@ body {
 .nav-tabs {
   display: flex;
   gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-tabs a {
@@ -244,6 +263,8 @@ body {
   border-radius: 6px;
   transition: all 0.2s ease;
   position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-tabs a:hover {
@@ -264,6 +285,66 @@ body {
   right: 0;
   height: 2px;
   background: #2563eb;
+}
+
+/* Tighten the header progressively so all tabs fit without page-level horizontal scroll */
+@media (max-width: 1280px) {
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .logo {
+    margin-right: 0.5rem;
+  }
+
+  .nav-container > .nav-tabs {
+    margin-right: 0.5rem;
+    gap: 0.125rem;
+  }
+
+  .nav-tabs a {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .nav-container > .language-switcher {
+    margin-right: 0.5rem;
+  }
+
+  /* Compact controls: language = globe icon only, profile = avatar only.
+     Labels are visually hidden (not display:none) so buttons keep an accessible name. */
+  .top-nav .language-switcher .language-label,
+  .top-nav .profile-menu .profile-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .top-nav .language-switcher .language-button,
+  .top-nav .profile-menu .profile-button {
+    padding: 0.375rem 0.5rem;
+    gap: 0.25rem;
+  }
+}
+
+/* Fallback below ~860px: the tab strip scrolls inside itself; a right-edge fade hints at hidden tabs */
+@media (max-width: 860px) {
+  .logo h1 {
+    font-size: 1.125rem;
+  }
+
+  .nav-container > .nav-tabs {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    padding-right: 28px;
+  }
 }
 
 .main-content {

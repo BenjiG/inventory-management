@@ -148,8 +148,10 @@
                 <div class="h-bar-label">{{ translateCategory(cat.name) }}</div>
                 <div class="h-bar-container">
                   <div class="h-bar" :style="{ width: (cat.value / maxCategoryValue * 100) + '%', background: cat.color }">
-                    <span class="h-bar-value">{{ selectedCurrency === 'JPY' ? formatCurrency(cat.value, selectedCurrency) : `$${(cat.value / 1000).toFixed(1)}K` }}</span>
+                    <span v-if="!isShortBar(cat)" class="h-bar-value">{{ formatBarValue(cat.value) }}</span>
                   </div>
+                  <!-- Short bars cannot contain the label, so render it after the bar -->
+                  <span v-if="isShortBar(cat)" class="h-bar-value outside">{{ formatBarValue(cat.value) }}</span>
                 </div>
               </div>
             </div>
@@ -180,7 +182,7 @@
                   <th>{{ t('dashboard.inventoryShortages.shortage') }}</th>
                   <th>{{ t('dashboard.inventoryShortages.daysDelayed') }}</th>
                   <th>{{ t('dashboard.inventoryShortages.priority') }}</th>
-                  <th>Actions</th>
+                  <th>{{ t('purchaseOrder.actions') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -214,14 +216,14 @@
                       @click.stop="openPOModal(item)"
                       class="po-button create"
                     >
-                      Create PO
+                      {{ t('purchaseOrder.createButton') }}
                     </button>
                     <button
                       v-else
                       @click.stop="viewPO(item)"
                       class="po-button view"
                     >
-                      View PO
+                      {{ t('purchaseOrder.viewButton') }}
                     </button>
                   </td>
                 </tr>
@@ -304,12 +306,14 @@ import { useI18n } from '../composables/useI18n'
 import { formatCurrency } from '../utils/currency'
 import ProductDetailModal from '../components/ProductDetailModal.vue'
 import BacklogDetailModal from '../components/BacklogDetailModal.vue'
+import PurchaseOrderModal from '../components/PurchaseOrderModal.vue'
 
 export default {
   name: 'Dashboard',
   components: {
     ProductDetailModal,
     BacklogDetailModal,
+    PurchaseOrderModal,
   },
   setup() {
     const { t, currentCurrency, translateProductName, translateWarehouse } = useI18n()
@@ -449,6 +453,15 @@ export default {
       if (categoryData.value.length === 0) return 1
       return Math.max(...categoryData.value.map(c => c.value))
     })
+
+    const formatBarValue = (value) => {
+      return currentCurrency.value === 'JPY'
+        ? formatCurrency(value, 'JPY')
+        : `$${(value / 1000).toFixed(1)}K`
+    }
+
+    // Below this share of the max bar the in-bar label (up to ~12 chars in JPY) would be clipped
+    const isShortBar = (cat) => (cat.value / maxCategoryValue.value) < 0.25
 
     const orderTrendData = computed(() => {
       // Group orders by month from the actual data
@@ -690,6 +703,8 @@ export default {
       orderHealthMetrics,
       categoryData,
       maxCategoryValue,
+      formatBarValue,
+      isShortBar,
       orderTrendData,
       maxOrderCount,
       topProducts,
@@ -815,6 +830,17 @@ export default {
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   margin-bottom: 1.5rem;
+}
+
+/* Single column on tablet widths; min-width:0 lets grid items shrink instead of overflowing */
+.charts-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .chart-card.full-width {
@@ -981,9 +1007,12 @@ export default {
   background: #f8fafc;
   border-radius: 6px;
   overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 .h-bar {
+  flex-shrink: 0;
   height: 100%;
   display: flex;
   align-items: center;
@@ -996,6 +1025,12 @@ export default {
   font-size: 0.813rem;
   font-weight: 700;
   color: white;
+  white-space: nowrap;
+}
+
+.h-bar-value.outside {
+  color: #0f172a;
+  margin-left: 0.5rem;
 }
 
 .line-chart {
