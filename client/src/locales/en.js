@@ -6,11 +6,38 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
 
   // Dashboard
+  purchaseOrder: {
+    createButton: 'Create PO',
+    viewButton: 'View PO',
+    actions: 'Actions',
+    createTitle: 'Create Purchase Order',
+    viewTitle: 'Purchase Order',
+    supplier: 'Supplier',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost',
+    expectedDelivery: 'Expected Delivery',
+    notes: 'Notes',
+    total: 'Total',
+    status: 'Status',
+    createdDate: 'Created',
+    poId: 'PO ID',
+    submit: 'Create Purchase Order',
+    submitting: 'Creating...',
+    loadingPO: 'Loading purchase order...',
+    errSupplier: 'Supplier name is required',
+    errQuantity: 'Quantity must be greater than 0',
+    errUnitCost: 'Unit cost must be greater than 0',
+    errNotFound: 'Backlog item not found',
+    errConflict: 'A purchase order already exists for this item',
+    errGeneric: 'Failed to save purchase order',
+    errLoad: 'Failed to load purchase order'
+  },
   dashboard: {
     title: 'Overview',
     kpi: {
@@ -106,6 +133,17 @@ export default {
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
+    submittedOrders: 'Submitted Orders',
+    noSubmittedOrders: 'No restocking orders submitted yet',
+    submittedOrdersError: 'Failed to load submitted orders',
+    submittedStatus: 'Submitted',
+    leadTimeDays: '{count} days',
+    unitCostAt: 'Qty: {quantity} @ {cost}',
+    submittedTable: {
+      submitted: 'Submitted',
+      totalCost: 'Total Cost',
+      leadTime: 'Lead Time'
+    },
     totalOrders: 'Total Orders',
     totalRevenue: 'Total Revenue',
     avgOrderValue: 'Avg Order Value',
@@ -196,6 +234,39 @@ export default {
     orderStatus: 'Order Status',
     all: 'All',
     allMonths: 'All Months'
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Choose a budget and get prioritized restocking recommendations',
+    budgetTitle: 'Restocking Budget',
+    budgetLabel: 'Budget',
+    stats: {
+      budget: 'Budget',
+      plannedSpend: 'Planned Spend',
+      remaining: 'Remaining',
+      maxLeadTime: 'Max Lead Time'
+    },
+    days: '{count} days',
+    recommendations: 'Recommendations',
+    table: {
+      item: 'Item',
+      trend: 'Trend',
+      needed: 'Needed',
+      recommendedQty: 'Recommended Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
+    },
+    partial: 'Partial',
+    empty: 'Increase the budget to see recommendations',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    loadError: 'Failed to load recommendations',
+    orderError: 'Failed to place the order',
+    orderSuccess: 'Order {orderNumber} submitted. Total {total}, expected delivery {delivery}.',
+    viewOrders: 'View orders'
   },
 
   // Statuses

@@ -124,6 +124,9 @@ export default {
   align-items: center;
   gap: 1rem;
   flex: 1;
+  /* Wrap at narrow widths so the filter row never forces page-level horizontal scroll */
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .filter-group {
